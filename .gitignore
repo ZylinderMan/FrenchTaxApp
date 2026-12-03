@@ -1,0 +1,17 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+TestResults/
+*.trx
+coverage*/
+
+## Local secrets and data
+appsettings.*.local.json
+.env
+uploads-data/
+pgdata/
