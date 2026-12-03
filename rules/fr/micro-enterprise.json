@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "2.0",
+  "category": "micro_enterprise",
+  "rules": [
+    {
+      "id": "micro.thresholds",
+      "name": "Seuils de chiffre d'affaires du régime micro",
+      "description": "Plafonds de chiffre d'affaires du régime micro (année civile).",
+      "unit": "table",
+      "valueType": "MicroThresholds",
+      "legalBasis": [
+        "CGI art. 50-0, 102 ter",
+        "Arrêté du 27 janvier 2026"
+      ],
+      "versions": [
+        {
+          "versionId": "micro.thresholds@2026-2028",
+          "applicability": {
+            "trigger": "taxYear",
+            "from": "2026",
+            "to": "2028"
+          },
+          "value": {
+            "salesAndLodging": 203100,
+            "servicesAndBNC": 83600,
+            "unclassifiedTouristLets": 15000
+          },
+          "verification": "official",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "ESP-A18813",
+            "SP-F32744"
+          ],
+          "notes": "Thresholds are prorated for a business created during the year. The €15 000 tourist-let ceiling is not part of the 3-yearly indexation."
+        }
+      ]
+    },
+    {
+      "id": "micro.allowances",
+      "name": "Abattements forfaitaires micro-BIC / micro-BNC",
+      "description": "Abattement représentatif de frais appliqué au chiffre d'affaires pour le calcul du revenu imposable.",
+      "unit": "table",
+      "valueType": "MicroAllowances",
+      "legalBasis": [
+        "CGI art. 50-0",
+        "CGI art. 102 ter"
+      ],
+      "versions": [
+        {
+          "versionId": "micro.allowances@2024-2026",
+          "applicability": {
+            "trigger": "taxYear",
+            "from": "2024",
+            "to": "2026"
+          },
+          "value": {
+            "sales": 0.71,
+            "bicServices": 0.5,
+            "bnc": 0.34,
+            "minimum": 305
+          },
+          "verification": "official",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "IMP-MICRO-ABATT"
+          ],
+          "notes": "Furnished-letting allowances are in realestate.lmnp.micro."
+        }
+      ]
+    },
+    {
+      "id": "micro.social.rates",
+      "name": "Taux de cotisations sociales micro-entrepreneur",
+      "description": "Cotisations sociales, contribution à la formation professionnelle (CFP) et versement libératoire, en % du chiffre d'affaires.",
+      "unit": "table",
+      "valueType": "MicroSocialRates",
+      "legalBasis": [
+        "CSS art. D613-4",
+        "CGI art. 151-0"
+      ],
+      "versions": [
+        {
+          "versionId": "micro.social.rates@from2026",
+          "applicability": {
+            "trigger": "paymentDate",
+            "from": "2026-01-01",
+            "to": null
+          },
+          "value": {
+            "sales": {
+              "social": 0.123,
+              "cfp": 0.001,
+              "vl": 0.01
+            },
+            "bicServicesCommercant": {
+              "social": 0.212,
+              "cfp": 0.001,
+              "vl": 0.017
+            },
+            "bicServicesArtisan": {
+              "social": 0.212,
+              "cfp": 0.003,
+              "vl": 0.017
+            },
+            "bncSSI": {
+              "social": 0.256,
+              "cfp": 0.002,
+              "vl": 0.022
+            },
+            "bncCIPAV": {
+              "social": 0.232,
+              "cfp": 0.002,
+              "vl": 0.022
+            }
+          },
+          "verification": "secondary",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "ESP-A18823",
+            "BPI-MICRO"
+          ],
+          "notes": "BNC SSI 25.6 % is official (ESP-A18823); other lines from Bpifrance Création."
+        }
+      ]
+    },
+    {
+      "id": "micro.vl.rfrTest",
+      "name": "Versement libératoire — condition de revenu fiscal de référence",
+      "description": "Le versement libératoire de l'année N est ouvert si le RFR de N-2 par part ne dépasse pas la limite.",
+      "unit": "table",
+      "valueType": "VlRfrTest",
+      "legalBasis": [
+        "CGI art. 151-0"
+      ],
+      "versions": [
+        {
+          "versionId": "micro.vl.rfrTest@2026",
+          "applicability": {
+            "trigger": "taxYear",
+            "from": "2026",
+            "to": "2026"
+          },
+          "value": {
+            "rfrYear": 2024,
+            "perPart": 29315
+          },
+          "verification": "official",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "IMP-VL"
+          ]
+        },
+        {
+          "versionId": "micro.vl.rfrTest@2027",
+          "applicability": {
+            "trigger": "taxYear",
+            "from": "2027",
+            "to": "2027"
+          },
+          "value": {
+            "rfrYear": 2025,
+            "perPart": 29579
+          },
+          "verification": "official",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "IMP-VL"
+          ],
+          "notes": "Option deadline: 30 September of year N for year N+1."
+        }
+      ]
+    },
+    {
+      "id": "micro.acre",
+      "name": "ACRE — exonération de début d'activité (micro-entrepreneurs)",
+      "description": "ACRE — exonération de début d'activité (micro-entrepreneurs)",
+      "unit": "table",
+      "valueType": "Json",
+      "legalBasis": [
+        "CSS art. L131-6-4",
+        "LFSS 2026",
+        "Décret n° 2026-69 du 6 février 2026"
+      ],
+      "versions": [
+        {
+          "versionId": "micro.acre@1",
+          "applicability": {
+            "trigger": "creationDate",
+            "from": null,
+            "to": null
+          },
+          "value": [
+            {
+              "createdBefore": "2026-07-01",
+              "rate": 0.5
+            },
+            {
+              "createdFrom": "2026-07-01",
+              "rate": 0.25
+            }
+          ],
+          "verification": "official",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "ESP-A18795"
+          ],
+          "notes": "Rule for EI (non-micro), SASU and SA from 2026-01-01 not confirmed. Applicability window not established in Phase 1.",
+          "eligibility": [
+            "Request no later than the 60th day after start of activity"
+          ]
+        }
+      ]
+    }
+  ]
+}

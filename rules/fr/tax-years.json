@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "2.0",
+  "taxYears": [
+    {
+      "year": 2024,
+      "status": "final",
+      "note": "Only a few rules carry 2024 windows; not a supported simulation year."
+    },
+    {
+      "year": 2025,
+      "status": "final",
+      "financeLaw": "Loi n° 2026-103 du 19 février 2026 (LF 2026)",
+      "note": "2025 income, taxed in 2026."
+    },
+    {
+      "year": 2026,
+      "status": "provisional",
+      "financeLaw": null,
+      "note": "2026 income. LF 2027 not enacted on 2026-12-03 (Assemblée rejection 2026-11-04; Senate vote 2026-12-09; deadline 2026-12-17). Results must be labelled provisional."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "2.0",
+  "category": "social",
+  "rules": [
+    {
+      "id": "social.pass",
+      "name": "Plafond annuel de la Sécurité sociale (PASS)",
+      "description": "Plafond annuel de la Sécurité sociale (PASS)",
+      "unit": "EUR",
+      "valueType": "Decimal",
+      "legalBasis": [
+        "Arrêté annuel (reference not read)"
+      ],
+      "versions": [
+        {
+          "versionId": "social.pass@2025",
+          "applicability": {
+            "trigger": "paymentDate",
+            "from": "2025-01-01",
+            "to": "2025-12-31"
+          },
+          "value": 47100,
+          "verification": "secondary",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "LD-PASS"
+          ],
+          "notes": "Derived in Phase 1 from PER ceilings (10 % × 8 PASS = 37 680)."
+        },
+        {
+          "versionId": "social.pass@2026",
+          "applicability": {
+            "trigger": "paymentDate",
+            "from": "2026-01-01",
+            "to": "2026-12-31"
+          },
+          "value": 48060,
+          "verification": "secondary",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "LD-PASS"
+          ]
+        }
+      ]
+    }
+  ]
+}

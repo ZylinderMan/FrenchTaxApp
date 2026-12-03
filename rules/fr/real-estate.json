@@ -1,0 +1,178 @@
+{
+  "schemaVersion": "2.0",
+  "category": "real_estate",
+  "rules": [
+    {
+      "id": "realestate.deficitFoncier",
+      "name": "Imputation du déficit foncier sur le revenu global",
+      "description": "Imputation du déficit foncier sur le revenu global",
+      "unit": "table",
+      "valueType": "Json",
+      "legalBasis": [
+        "CGI art. 156 I 3°",
+        "LF 2026 art. 47 I 4°",
+        "Décret n° 2026-1062 du 17 novembre 2026"
+      ],
+      "versions": [
+        {
+          "versionId": "realestate.deficitFoncier@1",
+          "applicability": {
+            "trigger": "taxYear",
+            "from": null,
+            "to": null
+          },
+          "value": {
+            "standardCap": 10700,
+            "energyRenovationCap": 21400,
+            "energyRenovationPaymentWindow": [
+              "2026-01-01",
+              "2027-12-31"
+            ],
+            "carryForwardYears": 10
+          },
+          "verification": "secondary",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "LGF-DEFICIT"
+          ],
+          "notes": "Applicability window not established in Phase 1.",
+          "eligibility": [
+            "Energy cap: DPE E/F/G → A–D, real regime, unfurnished letting maintained to 31 Dec of the 3rd year after imputation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "realestate.jeanbrun",
+      "name": "Statut du bailleur privé (« Jeanbrun »)",
+      "description": "Statut du bailleur privé (« Jeanbrun »)",
+      "unit": "table",
+      "valueType": "Json",
+      "legalBasis": [
+        "CGI art. 31 I 1° i et j",
+        "LF 2026 art. 47"
+      ],
+      "versions": [
+        {
+          "versionId": "realestate.jeanbrun@1",
+          "applicability": {
+            "trigger": "acquisitionDate",
+            "from": "2026-02-21",
+            "to": "2028-12-31"
+          },
+          "value": {
+            "depreciationBaseShareOfPrice": 0.8,
+            "rates": {
+              "new": {
+                "intermediate": 0.035,
+                "social": 0.045,
+                "verySocial": 0.055
+              },
+              "oldWithWorks": {
+                "intermediate": 0.03,
+                "social": 0.035,
+                "verySocial": 0.04
+              }
+            },
+            "annualCap": 8000,
+            "capUpliftSocial": 2000,
+            "capUpliftVerySocial": 4000,
+            "lettingCommitmentYears": 9,
+            "lettingStartWithinMonths": 12,
+            "oldWorksMinShareOfPrice": 0.3,
+            "oldRequiredDPE": [
+              "A",
+              "B"
+            ],
+            "intermediateRentCapPerM2_2026": {
+              "Abis": 19.71,
+              "A": 14.64,
+              "B1": 11.8,
+              "B2_C": 10.26
+            }
+          },
+          "verification": "official",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "SP-F39735"
+          ],
+          "notes": "Old-with-works branch missing from PDF (finding C6). A housing bill to relax conditions is in Parliament.",
+          "eligibility": [
+            "New: dwelling in a collective residential building",
+            "Unfurnished, tenant's main residence",
+            "Tenant outside the household and not a relative up to 2nd degree",
+            "Rent and tenant-income caps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "realestate.lmnp.micro",
+      "name": "LMNP — micro-BIC",
+      "description": "LMNP — micro-BIC",
+      "unit": "table",
+      "valueType": "Json",
+      "legalBasis": [
+        "CGI art. 50-0",
+        "CGI art. 155 IV"
+      ],
+      "versions": [
+        {
+          "versionId": "realestate.lmnp.micro@1",
+          "applicability": {
+            "trigger": "taxYear",
+            "from": "2026",
+            "to": "2026"
+          },
+          "value": {
+            "longTermAndClassified": {
+              "ceiling": 83600,
+              "allowance": 0.5
+            },
+            "unclassifiedTourist": {
+              "ceiling": 15000,
+              "allowance": 0.3
+            },
+            "lmpReceiptsThreshold": 23000
+          },
+          "verification": "official",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "SP-F32744"
+          ],
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "realestate.microFoncier",
+      "name": "Micro-foncier",
+      "description": "Micro-foncier",
+      "unit": "table",
+      "valueType": "Json",
+      "legalBasis": [
+        "CGI art. 32"
+      ],
+      "versions": [
+        {
+          "versionId": "realestate.microFoncier@1",
+          "applicability": {
+            "trigger": "taxYear",
+            "from": null,
+            "to": null
+          },
+          "value": {
+            "ceiling": 15000,
+            "allowance": 0.3
+          },
+          "verification": "unverified",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "PDF"
+          ],
+          "notes": "Applicability window not established in Phase 1."
+        }
+      ]
+    }
+  ]
+}

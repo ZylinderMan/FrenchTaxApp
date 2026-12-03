@@ -1,0 +1,276 @@
+{
+  "schemaVersion": "2.0",
+  "sources": [
+    {
+      "title": "Barème de l'impôt sur le revenu",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1419?lang=fr",
+      "publisher": "service-public.gouv.fr",
+      "pageDate": "2026-11-12",
+      "consulted": "2026-12-03",
+      "kind": "official",
+      "id": "SP-F1419"
+    },
+    {
+      "title": "La CDHR est maintenue",
+      "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18878",
+      "publisher": "service-public.gouv.fr",
+      "pageDate": "2026-04-15",
+      "consulted": "2026-12-03",
+      "kind": "official",
+      "id": "SP-A18878"
+    },
+    {
+      "title": "PER : ce qui change avec la loi de finances 2026",
+      "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18841?lang=fr",
+      "publisher": "service-public.gouv.fr",
+      "pageDate": "2026-04-29",
+      "consulted": "2026-12-03",
+      "kind": "official",
+      "id": "SP-A18841"
+    },
+    {
+      "title": "Dons aux associations",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F426?lang=fr",
+      "publisher": "service-public.gouv.fr",
+      "pageDate": "2026-04-15",
+      "consulted": "2026-12-03",
+      "kind": "official",
+      "id": "SP-F426"
+    },
+    {
+      "title": "Statut du bailleur privé",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F39735",
+      "publisher": "service-public.gouv.fr",
+      "pageDate": "2026-11-20",
+      "consulted": "2026-12-03",
+      "kind": "official",
+      "id": "SP-F39735"
+    },
+    {
+      "title": "Revenus d'une location meublée",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F32744",
+      "publisher": "service-public.gouv.fr",
+      "pageDate": "2026-04-15",
+      "consulted": "2026-12-03",
+      "kind": "official",
+      "id": "SP-F32744"
+    },
+    {
+      "title": "Seuils micro-entreprise 2026-2028",
+      "url": "https://entreprendre.service-public.gouv.fr/actualites/A18813?lang=fr&profil=tout",
+      "publisher": "entreprendre.service-public.gouv.fr",
+      "pageDate": "2026-02-26",
+      "consulted": "2026-12-03",
+      "kind": "official",
+      "id": "ESP-A18813"
+    },
+    {
+      "title": "Micro-BNC : taux de 25,6 %",
+      "url": "https://entreprendre.service-public.gouv.fr/actualites/A18823?lang=en",
+      "publisher": "entreprendre.service-public.gouv.fr",
+      "pageDate": "2026-02-27",
+      "consulted": "2026-12-03",
+      "kind": "official",
+      "id": "ESP-A18823"
+    },
+    {
+      "title": "ACRE 2026",
+      "url": "https://entreprendre.service-public.gouv.fr/actualites/A18795?lang=fr",
+      "publisher": "entreprendre.service-public.gouv.fr",
+      "pageDate": "2026-02-11",
+      "consulted": "2026-12-03",
+      "kind": "official",
+      "id": "ESP-A18795"
+    },
+    {
+      "title": "Franchise en base de TVA : seuils maintenus",
+      "url": "https://entreprendre.service-public.gouv.fr/actualites/A17995?lang=fr&profil=tout",
+      "publisher": "entreprendre.service-public.gouv.fr",
+      "pageDate": "2025-11-05",
+      "consulted": "2026-12-03",
+      "kind": "official",
+      "id": "ESP-A17995"
+    },
+    {
+      "title": "Le régime simplifié d'imposition à la TVA est supprimé à compter du 1er janvier 2027",
+      "url": "https://www.impots.gouv.fr/actualite/le-regime-simplifie-dimposition-la-tva-est-supprime-compter-du-1er-janvier-2027",
+      "publisher": "impots.gouv.fr",
+      "pageDate": "2026-09-23",
+      "consulted": "2026-12-03",
+      "kind": "official",
+      "id": "IMP-RSI2027"
+    },
+    {
+      "title": "Taux réduit d'IS : le critère du chiffre d'affaires revu pour les groupes",
+      "url": "https://www.impots.gouv.fr/actualite/taux-reduit-dimpot-sur-les-societes-le-critere-du-chiffre-daffaires-revu-pour-les",
+      "publisher": "impots.gouv.fr",
+      "pageDate": "2026-04-14",
+      "consulted": "2026-12-03",
+      "kind": "official",
+      "id": "IMP-ISPME"
+    },
+    {
+      "title": "Micro-entrepreneur : conditions d'option pour le versement libératoire",
+      "url": "https://www.impots.gouv.fr/professionnel/questions/en-tant-que-micro-entrepreneur-sous-quelles-conditions-puis-je-opter-pour-l",
+      "publisher": "impots.gouv.fr",
+      "pageDate": "2026-10-14",
+      "consulted": "2026-12-03",
+      "kind": "official",
+      "id": "IMP-VL"
+    },
+    {
+      "title": "Revenus du patrimoine et revenus de placement : attention à la hausse de la CSG",
+      "url": "https://cms.law/en/fra/news-information/revenus-du-patrimoine-et-revenus-de-placement-attention-a-la-hausse-de-la-csg",
+      "publisher": "CMS Francis Lefebvre",
+      "consulted": "2026-12-03",
+      "kind": "secondary",
+      "id": "CMS-CSG"
+    },
+    {
+      "title": "CSG : quels placements concernés par la hausse",
+      "url": "https://www.lafinancepourtous.com/2026/01/20/csg-quels-sont-les-placements-concernes-par-la-hausse-de-la-contribution-sociale-generalisee/",
+      "publisher": "La finance pour tous",
+      "pageDate": "2026-01-20",
+      "consulted": "2026-12-03",
+      "kind": "secondary",
+      "id": "LFPT-CSG"
+    },
+    {
+      "title": "Cotisations micro-entrepreneur 2026",
+      "url": "https://bpifrance-creation.fr/boiteaoutils/travailleurs-independants-cotisations-a-verser-debut-dactivite-regime-normal",
+      "publisher": "Bpifrance Création",
+      "consulted": "2026-12-03",
+      "kind": "secondary",
+      "id": "BPI-MICRO"
+    },
+    {
+      "title": "PASS fixé à 48 060 € pour 2026",
+      "url": "https://open.lefebvre-dalloz.fr/actualites/droit-social/plafond-annuel-securite-sociale-fixe-48-060-2026_ff50f3554-d5ac-4b95-8722-1a66b987e7fc",
+      "publisher": "Lefebvre Dalloz",
+      "pageDate": "2025-11-03",
+      "consulted": "2026-12-03",
+      "kind": "secondary",
+      "id": "LD-PASS"
+    },
+    {
+      "title": "Aménagement du report d'imposition de l'article 150-0 B ter par la LF 2026",
+      "url": "https://blog.avocats.deloitte.fr/amenagement-du-mecanisme-de-report-dimposition-de-larticle-150-0-b-ter-par-la-lf-2026/",
+      "publisher": "Deloitte Société d'Avocats",
+      "consulted": "2026-12-03",
+      "kind": "secondary",
+      "id": "DEL-150-0BTER"
+    },
+    {
+      "title": "Promulgation de la loi de finances 2026",
+      "url": "https://kpmg.com/av/fr/avocats/eclairages/2026/02/promulgation-de-la-loi-de-finances-2026.html",
+      "publisher": "KPMG Avocats",
+      "consulted": "2026-12-03",
+      "kind": "secondary",
+      "id": "KPMG-LF2026"
+    },
+    {
+      "title": "Contributions additionnelles ou liées à l'IS",
+      "url": "https://kpmg.com/av/fr/avocats/eclairages/2026/03/contributions-additionnelles-ou-liees-a-impot-sur-les-societes.html",
+      "publisher": "KPMG Avocats",
+      "consulted": "2026-12-03",
+      "kind": "secondary",
+      "id": "KPMG-CEGE"
+    },
+    {
+      "title": "Nouvelle taxe sur les actifs non professionnels",
+      "url": "https://www.cic.fr/banqueprivee/fr/publications/nouvelle-taxe-sur-les-actifs-non-professionnels.html",
+      "publisher": "CIC Banque Privée",
+      "consulted": "2026-12-03",
+      "kind": "secondary",
+      "id": "CIC-235TERC"
+    },
+    {
+      "title": "JEI : rehaussement à 20 % du seuil de dépenses",
+      "url": "https://www.legifiscal.fr/actualites-fiscales/4186-jei-rehaussement-20-seuil-depenses-recherche.html",
+      "publisher": "LégiFiscal",
+      "consulted": "2026-12-03",
+      "kind": "secondary",
+      "id": "LGF-JEI"
+    },
+    {
+      "title": "Déficit foncier rénovation énergétique : décret publié",
+      "url": "https://www.legifiscal.fr/actualites-fiscales/4740-deficit-foncier-renovation-energetique-decret-application-reconduction-2027-publie.html",
+      "publisher": "LégiFiscal",
+      "consulted": "2026-12-03",
+      "kind": "secondary",
+      "id": "LGF-DEFICIT"
+    },
+    {
+      "title": "PLF 2027 : barème revalorisé de 2,1 %",
+      "url": "https://www.legifiscal.fr/actualites-fiscales/4659-plf-2027-texte-publie-bareme-ir-revalorise-21.html",
+      "publisher": "LégiFiscal",
+      "pageDate": "2026-10-06",
+      "consulted": "2026-12-03",
+      "kind": "secondary",
+      "id": "LGF-PLF2027"
+    },
+    {
+      "title": "Budget 2027 au Sénat : vote le 9 décembre",
+      "url": "https://www.actu-alt-plus.com/idees-solutions/budget-2027-senat-calendrier-vote-9-decembre/43576/",
+      "publisher": "Actu Alt+",
+      "pageDate": "2026-11-26",
+      "consulted": "2026-12-03",
+      "kind": "secondary",
+      "id": "AAP-PLF2027"
+    },
+    {
+      "title": "French Tax Optimization Reference — 2026 Rules",
+      "url": null,
+      "publisher": "Project file",
+      "pageDate": "2026-11-12",
+      "consulted": "2026-12-03",
+      "kind": "unverified",
+      "id": "PDF"
+    },
+    {
+      "title": "IR - Liquidation - Décote (BOI-IR-LIQ-20-20-30-20260407)",
+      "url": "https://bofip.impots.gouv.fr/bofip/2495-PGP.html/identifiant=BOI-IR-LIQ-20-20-30-20260407",
+      "publisher": "bofip.impots.gouv.fr",
+      "pageDate": "2026-04-07",
+      "consulted": "2026-12-03",
+      "kind": "official",
+      "id": "BOFIP-DECOTE-2026"
+    },
+    {
+      "title": "Impôt sur le revenu - Quotient familial d'un couple marié ou pacsé",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2699",
+      "publisher": "service-public.gouv.fr",
+      "pageDate": "2026-04-15",
+      "consulted": "2026-12-03",
+      "kind": "official",
+      "id": "SP-F2699"
+    },
+    {
+      "title": "Impôt sur le revenu - Revenus d'épargne et de placement - Revenus 2026",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34913/1_7?lang=fr",
+      "publisher": "service-public.gouv.fr",
+      "pageDate": "2026-04-15",
+      "consulted": "2026-12-03",
+      "kind": "official",
+      "id": "SP-F34913-R2026"
+    },
+    {
+      "title": "Impôt sur le revenu - Revenus d'épargne et de placement - Revenus 2025",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34913/0_7",
+      "publisher": "service-public.gouv.fr",
+      "pageDate": "2026-04-15",
+      "consulted": "2026-12-03",
+      "kind": "official",
+      "id": "SP-F34913-R2025"
+    },
+    {
+      "title": "Je suis micro-entrepreneur, puis-je déduire des charges ?",
+      "url": "https://www.impots.gouv.fr/professionnel/questions/je-suis-micro-entrepreneur-puis-je-deduire-des-charges",
+      "publisher": "impots.gouv.fr",
+      "pageDate": "2026-10-14",
+      "consulted": "2026-12-03",
+      "kind": "official",
+      "id": "IMP-MICRO-ABATT"
+    }
+  ]
+}

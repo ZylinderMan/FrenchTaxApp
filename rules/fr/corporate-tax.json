@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "2.0",
+  "category": "corporate_tax",
+  "rules": [
+    {
+      "id": "is.rates",
+      "name": "Impôt sur les sociétés — taux normal et taux réduit PME",
+      "description": "Taux normal et taux réduit PME, bande de bénéfice au taux réduit par période de 12 mois.",
+      "unit": "table",
+      "valueType": "CorporateTaxRates",
+      "legalBasis": [
+        "CGI art. 219 I b",
+        "CE 13 mars 2025 n° 481538 Sté TDA"
+      ],
+      "versions": [
+        {
+          "versionId": "is.rates@fy-from2025",
+          "applicability": {
+            "trigger": "financialYearOpen",
+            "from": "2025-01-01",
+            "to": null
+          },
+          "value": {
+            "standardRate": 0.25,
+            "reducedRate": 0.15,
+            "reducedBandPer12Months": 42500,
+            "turnoverLimit": 10000000,
+            "turnoverTestAtGroupLevel": true
+          },
+          "verification": "official",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "IMP-ISPME"
+          ],
+          "eligibility": [
+            "Turnover (group-level) within the €10M limit",
+            "Capital fully paid up (unverified)",
+            "≥ 75 % held by individuals or qualifying companies (unverified)"
+          ],
+          "notes": "Rates and turnover test official; capital and ownership predicates unverified. Window starts at 2025 because that is what was checked; earlier financial years are not covered."
+        }
+      ]
+    },
+    {
+      "id": "jei.rdThreshold",
+      "name": "JEI — seuil de dépenses de recherche",
+      "description": "JEI — seuil de dépenses de recherche",
+      "unit": "table",
+      "valueType": "Json",
+      "legalBasis": [
+        "CGI art. 44 sexies-0 A"
+      ],
+      "versions": [
+        {
+          "versionId": "jei.rdThreshold@1",
+          "applicability": {
+            "trigger": "taxYear",
+            "from": null,
+            "to": null
+          },
+          "value": {
+            "rate": 0.2,
+            "previousRate": 0.15,
+            "incomeTaxFrom": 2025,
+            "corporateTaxFYClosedFrom": "2025-03-01",
+            "localTaxesFrom": "2026-01-01"
+          },
+          "verification": "secondary",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "LGF-JEI"
+          ],
+          "notes": "Applicability window not established in Phase 1."
+        }
+      ]
+    },
+    {
+      "id": "corp.exceptionalContributionLarge",
+      "name": "Contribution exceptionnelle sur les bénéfices des grandes entreprises",
+      "description": "Contribution exceptionnelle sur les bénéfices des grandes entreprises",
+      "unit": "table",
+      "valueType": "Json",
+      "legalBasis": [
+        "LF 2025",
+        "LF 2026"
+      ],
+      "versions": [
+        {
+          "versionId": "corp.exceptionalContributionLarge@1",
+          "applicability": {
+            "trigger": "financialYearEnd",
+            "from": null,
+            "to": null
+          },
+          "value": {
+            "turnoverThreshold": 1000000000,
+            "appliesTo": "first and second financial years closed from 2025-12-31",
+            "rates2026": null
+          },
+          "verification": "secondary",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "KPMG-CEGE"
+          ],
+          "notes": "2026 rates not confirmed. Out of scope for SMEs. Applicability window not established in Phase 1."
+        }
+      ]
+    }
+  ]
+}
