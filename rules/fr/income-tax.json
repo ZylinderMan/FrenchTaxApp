@@ -1,0 +1,431 @@
+{
+  "schemaVersion": "2.0",
+  "category": "income_tax",
+  "rules": [
+    {
+      "id": "ir.scale",
+      "name": "Barème progressif de l'impôt sur le revenu",
+      "description": "Taux marginaux appliqués au revenu imposable par part (quotient familial).",
+      "unit": "scale",
+      "valueType": "ProgressiveScale",
+      "appliesPer": "part",
+      "legalBasis": [
+        "CGI art. 197"
+      ],
+      "versions": [
+        {
+          "versionId": "ir.scale@2025",
+          "applicability": {
+            "trigger": "taxYear",
+            "from": "2025",
+            "to": "2025"
+          },
+          "value": [
+            {
+              "from": 0,
+              "to": 11600,
+              "rate": 0.0
+            },
+            {
+              "from": 11600,
+              "to": 29579,
+              "rate": 0.11
+            },
+            {
+              "from": 29579,
+              "to": 84577,
+              "rate": 0.3
+            },
+            {
+              "from": 84577,
+              "to": 181917,
+              "rate": 0.41
+            },
+            {
+              "from": 181917,
+              "to": null,
+              "rate": 0.45
+            }
+          ],
+          "verification": "official",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "SP-F1419"
+          ],
+          "notes": "Latest enacted scale (LF 2026, loi n° 2026-103). Used, labelled provisional, for 2026 income in the 'last enacted' scenario.",
+          "examples": [
+            {
+              "description": "Célibataire, 30 000 € de revenu imposable, 1 part",
+              "input": {
+                "taxableIncome": 30000,
+                "halfParts": 2
+              },
+              "expected": {
+                "grossTax": 2103.99
+              },
+              "sourceId": "SP-F1419"
+            }
+          ]
+        },
+        {
+          "versionId": "ir.scale@2026-plf2027",
+          "applicability": {
+            "trigger": "taxYear",
+            "from": "2026",
+            "to": "2026"
+          },
+          "value": [
+            {
+              "from": 0,
+              "to": 11844,
+              "rate": 0.0
+            },
+            {
+              "from": 11844,
+              "to": 30200,
+              "rate": 0.11
+            },
+            {
+              "from": 30200,
+              "to": 86353,
+              "rate": 0.3
+            },
+            {
+              "from": 86353,
+              "to": 185737,
+              "rate": 0.41
+            },
+            {
+              "from": 185737,
+              "to": null,
+              "rate": 0.45
+            }
+          ],
+          "verification": "secondary",
+          "legalStatus": "bill",
+          "sourceIds": [
+            "LGF-PLF2027",
+            "AAP-PLF2027"
+          ],
+          "notes": "Bill only. Assemblée nationale rejected the PLF 2027 on 2026-11-04; Senate vote scheduled 2026-12-09; constitutional deadline 2026-12-17."
+        }
+      ]
+    },
+    {
+      "id": "ir.qf.parts",
+      "name": "Nombre de parts (quotient familial)",
+      "description": "Parts de base et majorations pour personnes à charge, exprimées en demi-parts.",
+      "unit": "table",
+      "valueType": "HouseholdPartsRule",
+      "legalBasis": [
+        "CGI art. 194",
+        "CGI art. 195"
+      ],
+      "versions": [
+        {
+          "versionId": "ir.qf.parts@2025",
+          "applicability": {
+            "trigger": "taxYear",
+            "from": "2025",
+            "to": null
+          },
+          "value": {
+            "singleBaseHalfParts": 2,
+            "coupleBaseHalfParts": 4,
+            "firstTwoChildrenHalfPartsEach": 1,
+            "thirdAndNextChildHalfPartsEach": 2,
+            "singleParentExtraHalfParts": 1
+          },
+          "verification": "official",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "SP-F2699",
+            "SP-F1419"
+          ],
+          "notes": "Couple: 2 / 2.5 / 3 / 4 / 5 parts for 0-4 children, +1 per additional child (SP-F2699). Single parent: 2 parts with one child, 2.5 with two (SP-F1419). Open-ended window: statutory rule, re-check at each finance law. Shared custody (quarter-parts) and special half-parts (disability, veterans, case L) are NOT encoded.",
+          "exceptions": [
+            "Garde alternée: quarter-parts, not encoded",
+            "Demi-parts spéciales (invalidité, anciens combattants, case L): not encoded"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ir.qf.cap.halfpart",
+      "name": "Plafonnement du quotient familial par demi-part (cas général)",
+      "description": "Avantage fiscal maximal procuré par chaque demi-part au-delà des parts de base.",
+      "unit": "EUR",
+      "valueType": "Decimal",
+      "legalBasis": [
+        "CGI art. 197 I 2"
+      ],
+      "versions": [
+        {
+          "versionId": "ir.qf.cap.halfpart@2025",
+          "applicability": {
+            "trigger": "taxYear",
+            "from": "2025",
+            "to": "2025"
+          },
+          "value": 1807,
+          "verification": "official",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "SP-F1419"
+          ],
+          "examples": [
+            {
+              "description": "Couple marié, 2 enfants, 90 000 € de revenu imposable",
+              "input": {
+                "taxableIncome": 90000,
+                "maritalStatus": "married",
+                "children": 2
+              },
+              "expected": {
+                "netTaxRounded": 9594
+              },
+              "sourceId": "SP-F1419"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ir.qf.cap.singleParentFirstChild",
+      "name": "Plafond de l'avantage pour le premier enfant d'un parent isolé",
+      "description": "Plafond global des deux demi-parts attachées au premier enfant à charge d'un parent isolé; les demi-parts suivantes suivent le plafond général.",
+      "unit": "EUR",
+      "valueType": "Decimal",
+      "legalBasis": [
+        "CGI art. 197 I 2"
+      ],
+      "versions": [
+        {
+          "versionId": "ir.qf.cap.singleParentFirstChild@2025",
+          "applicability": {
+            "trigger": "taxYear",
+            "from": "2025",
+            "to": "2025"
+          },
+          "value": 4262,
+          "verification": "official",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "SP-F1419"
+          ],
+          "notes": "SP-F1419: 4 262 € for one child, 6 069 € for two (= 4 262 + 1 807)."
+        }
+      ]
+    },
+    {
+      "id": "ir.decote",
+      "name": "Décote",
+      "description": "Réduction applicable lorsque l'impôt brut est faible: plafond − taux × impôt brut.",
+      "unit": "table",
+      "valueType": "DecoteParameters",
+      "legalBasis": [
+        "CGI art. 197 I 4"
+      ],
+      "versions": [
+        {
+          "versionId": "ir.decote@2025",
+          "applicability": {
+            "trigger": "taxYear",
+            "from": "2025",
+            "to": "2025"
+          },
+          "value": {
+            "single": 897,
+            "couple": 1483,
+            "rate": 0.4525
+          },
+          "verification": "official",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "BOFIP-DECOTE-2026"
+          ],
+          "notes": "Applies when gross tax < 1 982 € (single) or 3 277 € (joint taxation). Decote cannot exceed gross tax."
+        }
+      ]
+    },
+    {
+      "id": "ir.rounding",
+      "name": "Arrondi de l'impôt à l'euro",
+      "description": "Arrondi des cotisations d'impôt à l'euro le plus proche.",
+      "unit": "table",
+      "valueType": "Json",
+      "legalBasis": [
+        "CGI art. 1657"
+      ],
+      "versions": [
+        {
+          "versionId": "ir.rounding@open",
+          "applicability": {
+            "trigger": "taxYear",
+            "from": null,
+            "to": null
+          },
+          "value": {
+            "mode": "nearestEuro"
+          },
+          "verification": "unverified",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "PDF"
+          ],
+          "notes": "Official examples show the rounded figure (9 594 €) but the rule text was not read. The engine keeps cents and applies this rounding only as a labelled presentation step."
+        }
+      ]
+    },
+    {
+      "id": "ir.salary.allowance10pct",
+      "name": "Déduction forfaitaire de 10 % pour frais professionnels (salaires)",
+      "description": "Déduction forfaitaire de 10 % pour frais professionnels (salaires)",
+      "unit": "table",
+      "valueType": "Json",
+      "legalBasis": [
+        "CGI art. 83 3°"
+      ],
+      "versions": [
+        {
+          "versionId": "ir.salary.allowance10pct@1",
+          "applicability": {
+            "trigger": "taxYear",
+            "from": "2025",
+            "to": "2025"
+          },
+          "value": {
+            "rate": 0.1,
+            "min": 509,
+            "max": 14556
+          },
+          "verification": "unverified",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "PDF"
+          ],
+          "notes": "PDF notes one source gives 14 555. Unresolved."
+        }
+      ]
+    },
+    {
+      "id": "ir.cdhr",
+      "name": "Contribution différentielle sur les hauts revenus (CDHR)",
+      "description": "Contribution différentielle sur les hauts revenus (CDHR)",
+      "unit": "table",
+      "valueType": "Json",
+      "legalBasis": [
+        "CGI art. 224",
+        "LF 2025",
+        "LF 2026 (prorogation)"
+      ],
+      "versions": [
+        {
+          "versionId": "ir.cdhr@1",
+          "applicability": {
+            "trigger": "taxYear",
+            "from": "2026",
+            "to": "2026"
+          },
+          "value": {
+            "minimumRate": 0.2,
+            "rfrThresholdSingle": 250000,
+            "rfrThresholdCouple": 500000,
+            "upliftPerDependant": 1500,
+            "upliftJointTaxation": 12500,
+            "instalmentShare": 0.95,
+            "instalmentWindow": [
+              "2026-12-01",
+              "2026-12-15"
+            ]
+          },
+          "verification": "official",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "SP-A18878"
+          ],
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "ir.per.deduction",
+      "name": "Plafond de déduction PER (versements 2026)",
+      "description": "Plafond de déduction PER (versements 2026)",
+      "unit": "table",
+      "valueType": "Json",
+      "legalBasis": [
+        "CGI art. 163 quatervicies",
+        "LF 2026"
+      ],
+      "versions": [
+        {
+          "versionId": "ir.per.deduction@1",
+          "applicability": {
+            "trigger": "paymentDate",
+            "from": "2026-01-01",
+            "to": "2026-12-31"
+          },
+          "value": {
+            "rate": 0.1,
+            "max": 37680,
+            "floor": 4710,
+            "basedOnPASSYear": 2025,
+            "carryForwardYearsForCeilingsFrom2026": 5,
+            "carryForwardYearsForEarlierCeilings": 3,
+            "maxAgeForDeduction": 70,
+            "couplePooling": true
+          },
+          "verification": "official",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "SP-A18841",
+            "PDF"
+          ],
+          "notes": "Max/floor derived from PASS 2025 = 47 100 (10 % × 8 PASS; 10 % × PASS).",
+          "eligibility": [
+            "Payer under 70 at payment date (payments from 2026-01-01)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ir.donations",
+      "name": "Réduction d'impôt pour dons",
+      "description": "Réduction d'impôt pour dons",
+      "unit": "table",
+      "valueType": "Json",
+      "legalBasis": [
+        "CGI art. 200"
+      ],
+      "versions": [
+        {
+          "versionId": "ir.donations@1",
+          "applicability": {
+            "trigger": "paymentDate",
+            "from": null,
+            "to": null
+          },
+          "value": {
+            "generalRate": 0.66,
+            "generalLimitShareOfTaxableIncome": 0.2,
+            "carryForwardYears": 5,
+            "helpRate": 0.75,
+            "helpCeiling2026": 2000,
+            "helpCeilingFrom": "2025-10-14",
+            "chambordCeiling2026": 1000
+          },
+          "verification": "official",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "SP-F426"
+          ],
+          "notes": "Applicability window not established in Phase 1.",
+          "eligibility": [
+            "75 % rate: bodies helping people in difficulty or victims of domestic violence"
+          ]
+        }
+      ]
+    }
+  ]
+}

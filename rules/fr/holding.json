@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "2.0",
+  "category": "holding",
+  "rules": [
+    {
+      "id": "holding.apportCession",
+      "name": "Apport-cession — conditions de maintien du report (cessions à compter du 21/02/2026)",
+      "description": "Apport-cession — conditions de maintien du report (cessions à compter du 21/02/2026)",
+      "unit": "table",
+      "valueType": "Json",
+      "legalBasis": [
+        "CGI art. 150-0 B ter",
+        "LF 2026 art. 11"
+      ],
+      "versions": [
+        {
+          "versionId": "holding.apportCession@1",
+          "applicability": {
+            "trigger": "saleDate",
+            "from": "2026-02-21",
+            "to": null
+          },
+          "value": {
+            "reinvestmentShare": 0.7,
+            "reinvestmentDeadlineYears": 3,
+            "reinvestedAssetsHoldingYears": 5,
+            "previous": {
+              "reinvestmentShare": 0.6,
+              "reinvestmentDeadlineYears": 2,
+              "reinvestedAssetsHoldingYears": 1
+            }
+          },
+          "verification": "secondary",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "DEL-150-0BTER",
+            "KPMG-LF2026"
+          ],
+          "notes": "",
+          "exclusions": [
+            "own securities or real-estate management incl. furnished letting",
+            "guaranteed-income activities",
+            "NAF section K (financial)",
+            "NAF section L (real estate)",
+            "building construction for sale or letting"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holding.nonBusinessAssetsTax",
+      "name": "Taxe sur les actifs non professionnels des holdings patrimoniales",
+      "description": "Taxe sur les actifs non professionnels des holdings patrimoniales",
+      "unit": "table",
+      "valueType": "Json",
+      "legalBasis": [
+        "CGI art. 235 ter C",
+        "LF 2026 art. 7"
+      ],
+      "versions": [
+        {
+          "versionId": "holding.nonBusinessAssetsTax@1",
+          "applicability": {
+            "trigger": "financialYearEnd",
+            "from": "2026-12-31",
+            "to": null
+          },
+          "value": {
+            "rate": 0.2,
+            "minTotalAssets": 5000000,
+            "minFamilyControl": 0.5,
+            "passiveIncomeShareAbove": 0.5,
+            "deductibleFromIS": false,
+            "firstPaymentDue": "2027-05-15"
+          },
+          "verification": "secondary",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "CIC-235TERC",
+            "KPMG-LF2026"
+          ],
+          "notes": "",
+          "taxableAssets": [
+            "hunting/fishing rights",
+            "non-business vehicles, yachts, aircraft",
+            "jewellery and precious metals",
+            "racing/show horses",
+            "wines and spirits",
+            "dwellings used by the controlling person or fictitiously let"
+          ],
+          "excluded": [
+            "cash and financial assets",
+            "assets used in an operating activity (pro rata)"
+          ]
+        }
+      ]
+    }
+  ]
+}

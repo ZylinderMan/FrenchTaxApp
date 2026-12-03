@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "2.0",
+  "category": "capital_income",
+  "rules": [
+    {
+      "id": "pfu.incomeTax",
+      "name": "PFU — part impôt sur le revenu",
+      "description": "Taux forfaitaire d'impôt sur le revenu du prélèvement forfaitaire unique.",
+      "unit": "rate",
+      "valueType": "Decimal",
+      "legalBasis": [
+        "CGI art. 200 A"
+      ],
+      "versions": [
+        {
+          "versionId": "pfu.incomeTax@from2025",
+          "applicability": {
+            "trigger": "taxYear",
+            "from": "2025",
+            "to": null
+          },
+          "value": 0.128,
+          "verification": "official",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "SP-F34913-R2025",
+            "SP-F34913-R2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ir.dividends.allowance40",
+      "name": "Abattement de 40 % sur les dividendes (option barème)",
+      "description": "Abattement applicable aux dividendes éligibles lorsque l'option globale pour le barème progressif est exercée; non applicable au PFU.",
+      "unit": "rate",
+      "valueType": "Decimal",
+      "legalBasis": [
+        "CGI art. 158 3 2°"
+      ],
+      "versions": [
+        {
+          "versionId": "ir.dividends.allowance40@2025-2026",
+          "applicability": {
+            "trigger": "taxYear",
+            "from": "2025",
+            "to": "2026"
+          },
+          "value": 0.4,
+          "verification": "official",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "SP-F34913-R2025",
+            "SP-F34913-R2026"
+          ],
+          "eligibility": [
+            "Option globale pour le barème progressif",
+            "Distributions éligibles (sociétés soumises à l'IS)"
+          ]
+        }
+      ]
+    }
+  ]
+}

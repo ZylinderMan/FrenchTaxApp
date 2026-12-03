@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "2.0",
+  "category": "wealth_tax",
+  "rules": [
+    {
+      "id": "wealth.ifi.scale",
+      "name": "Barème de l'IFI",
+      "description": "Barème de l'IFI",
+      "unit": "scale",
+      "valueType": "Json",
+      "legalBasis": [
+        "CGI art. 977"
+      ],
+      "versions": [
+        {
+          "versionId": "wealth.ifi.scale@1",
+          "applicability": {
+            "trigger": "taxYear",
+            "from": null,
+            "to": null
+          },
+          "value": [
+            {
+              "from": 0,
+              "to": 800000,
+              "rate": 0.0
+            },
+            {
+              "from": 800000,
+              "to": 1300000,
+              "rate": 0.005
+            },
+            {
+              "from": 1300000,
+              "to": 2570000,
+              "rate": 0.007
+            },
+            {
+              "from": 2570000,
+              "to": 5000000,
+              "rate": 0.01
+            },
+            {
+              "from": 5000000,
+              "to": 10000000,
+              "rate": 0.0125
+            },
+            {
+              "from": 10000000,
+              "to": null,
+              "rate": 0.015
+            }
+          ],
+          "verification": "unverified",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "PDF"
+          ],
+          "notes": "PDF labels it Official via search extract; not re-opened in audit. Décote between 1.3M and 1.4M not given in PDF. Applicability window not established in Phase 1."
+        }
+      ],
+      "entryThreshold": 1300000
+    }
+  ]
+}

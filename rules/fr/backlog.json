@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "2.0",
+  "description": "Rules from the PDF that are not encoded yet. All unverified: they must be read on Legifrance/BOFiP before being added to a category file.",
+  "items": [
+    "ir.adultChildDeduction (≈ 6 855 €)",
+    "ir.globalNicheCap (10 000 / 18 000 €)",
+    "ir.cehr (3 % / 4 %)",
+    "ir.homeEmploymentCredit",
+    "ir.childcareCredit (3 500 €)",
+    "tns.madelin / 154 bis caps",
+    "tns.singleBaseReform (26 % allowance)",
+    "ei.isOption LF 2026 neutrality",
+    "is.lossCarryForward / carryBack",
+    "is.carDepreciationCaps",
+    "cir / cii / cico rates",
+    "einvoicing calendar",
+    "holding.parentSubsidiary / consolidation / participations",
+    "holding.dutreil details (LF 2026 art. 8)",
+    "150-0 D ter extension to 2031",
+    "privateRealEstateGain relief schedule and surtax",
+    "lifeInsurance allowances and rates",
+    "pea ceilings and levies rate",
+    "ir-pme rates",
+    "crypto 150 VH bis",
+    "international: impatriés, exit tax, non-resident minimum rates, 3916 penalties",
+    "penalties: 1727, 1728, 1729, 1741, L64, L169",
+    "all filing form and box codes"
+  ]
+}

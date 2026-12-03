@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "2.0",
+  "category": "vat",
+  "rules": [
+    {
+      "id": "vat.franchise.thresholds",
+      "name": "Franchise en base de TVA — seuils",
+      "description": "Franchise en base de TVA — seuils",
+      "unit": "table",
+      "valueType": "Json",
+      "legalBasis": [
+        "CGI art. 293 B",
+        "Loi n° 2025-1044 du 3 novembre 2025"
+      ],
+      "versions": [
+        {
+          "versionId": "vat.franchise.thresholds@1",
+          "applicability": {
+            "trigger": "taxYear",
+            "from": "2025",
+            "to": null
+          },
+          "value": {
+            "salesLodging": {
+              "base": 85000,
+              "upper": 93500
+            },
+            "services": {
+              "base": 37500,
+              "upper": 41250
+            },
+            "lawyerRegulatedAuthors": {
+              "base": 50000,
+              "upper": 55000
+            },
+            "otherActivities": {
+              "base": 35000,
+              "upper": 38500
+            }
+          },
+          "verification": "official",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "ESP-A17995"
+          ],
+          "notes": "Single €25 000 threshold (LF 2025 art. 32) repealed. Last two categories missing in PDF (finding C5)."
+        }
+      ]
+    },
+    {
+      "id": "vat.filing.frequency",
+      "name": "TVA — périodicité de déclaration",
+      "description": "TVA — périodicité de déclaration",
+      "unit": "table",
+      "valueType": "Json",
+      "legalBasis": [
+        "CGI art. 287",
+        "LF 2025 art. 38"
+      ],
+      "versions": [
+        {
+          "versionId": "vat.filing.frequency@to2026",
+          "applicability": {
+            "trigger": "transactionDate",
+            "from": null,
+            "to": "2026-12-31"
+          },
+          "value": {
+            "rule": "RSI (CA12 annual) available; under régime réel normal, quarterly CA3 if annual VAT < 4 000 €"
+          },
+          "verification": "unverified",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "PDF"
+          ],
+          "notes": "Pre-2027 rule from the PDF, not re-read."
+        },
+        {
+          "versionId": "vat.filing.frequency@from2027",
+          "applicability": {
+            "trigger": "transactionDate",
+            "from": "2027-01-01",
+            "to": null
+          },
+          "value": {
+            "rule": "RSI abolished. Quarterly CA3 if turnover + taxable acquisitions ≤ 1 000 000 € (previous year) and ≤ 1 100 000 € (current year); otherwise monthly; monthly by option",
+            "quarterlyMaxPreviousYear": 1000000,
+            "quarterlyMaxCurrentYear": 1100000
+          },
+          "verification": "official",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "IMP-RSI2027"
+          ],
+          "notes": "Finding C4. Final CA12 (3517-S) for December 2026 year-ends due 2027-05-04."
+        }
+      ]
+    },
+    {
+      "id": "vat.rates",
+      "name": "Taux de TVA (métropole)",
+      "description": "Taux de TVA (métropole)",
+      "unit": "table",
+      "valueType": "Json",
+      "legalBasis": [
+        "CGI art. 278 et s."
+      ],
+      "versions": [
+        {
+          "versionId": "vat.rates@1",
+          "applicability": {
+            "trigger": "taxYear",
+            "from": null,
+            "to": null
+          },
+          "value": {
+            "normal": 0.2,
+            "intermediate": 0.1,
+            "reduced": 0.055,
+            "superReduced": 0.021
+          },
+          "verification": "unverified",
+          "legalStatus": "enacted",
+          "sourceIds": [
+            "PDF"
+          ],
+          "notes": "Applicability window not established in Phase 1."
+        }
+      ]
+    }
+  ]
+}
