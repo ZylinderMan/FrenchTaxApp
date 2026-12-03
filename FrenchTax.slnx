@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FrenchTax.Engine/FrenchTax.Engine.csproj" />
+    <Project Path="src/FrenchTax.Rules/FrenchTax.Rules.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FrenchTax.Engine.Tests/FrenchTax.Engine.Tests.csproj" />
+    <Project Path="tests/FrenchTax.Rules.Tests/FrenchTax.Rules.Tests.csproj" />
+  </Folder>
+</Solution>
